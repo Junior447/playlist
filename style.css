@@ -1,0 +1,129 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body { background-color: #000; color: #fff; }
+
+/* TÍTULO STICKY */
+.titulo {
+  position: sticky;
+  top: 0;
+  background-color: #e41212;
+  text-align: center;
+  padding: 2rem 1rem;
+  z-index: 100;
+}
+
+.titulo h1 { font-size: 4rem; }
+
+/* CONTAINER PRINCIPAL */
+.principal {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+/* GRID PLAYLIST */
+.playlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  width: 90%;
+  max-width: 1900px;
+
+
+}
+
+/* CARD */
+.card {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: auto;
+  position: relative;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s, box-shadow 0.3s;
+}
+
+.card.in-view {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+}
+
+/* VÍDEO */
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.video.vertical { aspect-ratio: 9 / 16; }
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* BOTÕES */
+.btn-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  color: #fff;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.ind-video {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(255,255,255,0.3);
+  color: #000;
+  padding: 2px 5px;
+  font-size: 0.8rem;
+  border-radius: 3px;
+}
+
+.btn-fav, .btn-share {
+  position: absolute;
+  bottom: 5px;
+  font-size: 1.2rem;
+  padding: 3px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0.3);
+}
+
+.btn-fav { left: 5px; }
+.btn-share { right: 5px; }
+
+.card h3 { font-size: 1.2rem; color: #fff; }
+.card p { font-size: 1rem; color: #ccc; }
+
+/* RESPONSIVIDADE */
+@media (max-width: 480px) {
+  .titulo h1 { font-size: 2.5rem; }
+  .playlist { width: 95%; }
+  .video.horizontal { aspect-ratio: 16 / 9; }
+  .video.vertical { aspect-ratio: 9 / 16; }
+}
